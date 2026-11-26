@@ -76,7 +76,7 @@ namespace ATD_API.Controllers.IO
             try
             {
                 var result = await _ioMotionPointManagementService.AddNewIOMotionPoints(motionPointsRequest);
-                return Ok(result);
+                return Created();
             }
             catch (NotFoundException ex)
             {
