@@ -9,7 +9,7 @@ namespace Infrastructure.ExternalServices.Mapper
         {
             dynamic result = new ExpandoObject();
             result.Id = motionPoint.Id;
-            result.IOId = motionPoint.IOModelId;
+            result.IOModelId = motionPoint.IOModelId;
             result.CreateDate = motionPoint.CreateDate;
             foreach (var motion in motionPoint.MotionPoints)
             {
