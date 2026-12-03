@@ -18,6 +18,13 @@ namespace Infrastructure.Services.IO
             _mapper = mapper;
             _iORepository = iORepository;
         }
+        public async Task<List<IOVccdDTO>> GetVccdByIOId(int ioId)
+        {
+            var io = await _iORepository.GetByIDAsync(ioId);
+            if (io == null) throw new NotFoundException($"IO Id: {ioId} was not found.");
+            var items = await _ioVccdRepository.GetVccdByIOId(ioId);
+            return _mapper.Map<List<IOVccdDTO>>(items);
+        }
         public async Task<List<IOVccdDTO>> UpdateVccd(IOVccdRequest vccdRequest)
         {
             var io = await _iORepository.GetByIDAsync(vccdRequest.IOId);

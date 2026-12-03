@@ -18,6 +18,13 @@ namespace Infrastructure.Services.IO
             _mapper = mapper;
             _iORepository = iORepository;
         }
+        public async Task<List<IOTestDistanceDTO>> GetTestDistanceByIOId(int ioId)
+        {
+            var io = await _iORepository.GetByIDAsync(ioId);
+            if (io == null) throw new NotFoundException($"IO Id: {ioId} was not found.");
+            var items = await _ioTestDistanceRepository.GetTestDistanceByIOId(ioId);
+            return _mapper.Map<List<IOTestDistanceDTO>>(items);
+        }
         public async Task<List<IOTestDistanceDTO>> UpdateTestDistance(IOTestDistanceRequest request)
         {
             var io = await _iORepository.GetByIDAsync(request.IOId);

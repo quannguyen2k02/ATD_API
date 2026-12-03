@@ -11,6 +11,15 @@ namespace Infrastructure.Repositories.IO
         {
         }
 
+        public async Task<List<TestDistance>> GetTestDistanceByIOId(int ioId)
+        {
+            return await _context.TestDistances
+                .AsNoTracking()
+                .Where(x => x.IOId == ioId)
+                .OrderBy(x => x.Id)
+                .ToListAsync();
+        }
+
         public async Task DeleteTestDistanceByIOId(int id)
         {
             var items = await _context.TestDistances.Where(x => x.IOId == id).ToListAsync();

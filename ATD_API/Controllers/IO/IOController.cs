@@ -331,6 +331,40 @@ namespace ATD_API.Controllers.IO
                 return StatusCode(500, "Internal server error." + ex.Message);
             }
         }
+        [HttpGet("Get-Vccd")]
+        public async Task<IActionResult> GetVccdByIOId([FromQuery] int ioId)
+        {
+            try
+            {
+                var result = await _ioVccdService.GetVccdByIOId(ioId);
+                return Ok(result);
+            }
+            catch (NotFoundException ex)
+            {
+                return NotFound(new { Message = ex.Message });
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, "Internal server error." + ex.Message);
+            }
+        }
+        [HttpGet("Get-TestDistance")]
+        public async Task<IActionResult> GetTestDistanceByIOId([FromQuery] int ioId)
+        {
+            try
+            {
+                var result = await _ioTestDistanceService.GetTestDistanceByIOId(ioId);
+                return Ok(result);
+            }
+            catch (NotFoundException ex)
+            {
+                return NotFound(new { Message = ex.Message });
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, "Internal server error." + ex.Message);
+            }
+        }
         [HttpPut("Update-Vccd")]
         public async Task<IActionResult> UpdateVccd([FromBody] IOVccdRequest request)
         {

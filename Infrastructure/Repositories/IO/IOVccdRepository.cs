@@ -11,6 +11,15 @@ namespace Infrastructure.Repositories.IO
         {
         }
 
+        public async Task<List<VccdItem>> GetVccdByIOId(int ioId)
+        {
+            return await _context.VccdItems
+                .AsNoTracking()
+                .Where(x => x.IOId == ioId)
+                .OrderBy(x => x.Id)
+                .ToListAsync();
+        }
+
         public async Task DeleteVccdByIOId(int id)
         {
             var vccds = await _context.VccdItems.Where(x => x.IOId == id).ToListAsync();
