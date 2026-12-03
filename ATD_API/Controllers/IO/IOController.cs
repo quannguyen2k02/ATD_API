@@ -332,6 +332,7 @@ namespace ATD_API.Controllers.IO
             }
         }
         [HttpGet("Get-Vccd")]
+        [Authorize]
         public async Task<IActionResult> GetVccdByIOId([FromQuery] int ioId)
         {
             try
@@ -349,6 +350,7 @@ namespace ATD_API.Controllers.IO
             }
         }
         [HttpGet("Get-TestDistance")]
+        [Authorize]
         public async Task<IActionResult> GetTestDistanceByIOId([FromQuery] int ioId)
         {
             try
