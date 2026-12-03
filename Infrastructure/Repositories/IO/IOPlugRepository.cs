@@ -10,6 +10,14 @@ namespace Infrastructure.Repositories.IO
         public IOPlugRepository(ApplicationDbContext context) : base(context)
         {
         }
+        public async Task<List<PlugItem>> GetPlugItemsByIOId(int ioId)
+        {
+            return await _context.PlugItems
+                .AsNoTracking()
+                .Where(x => x.IOId == ioId)
+                .OrderBy(x => x.Id)
+                .ToListAsync();
+        }
         public async Task DeletePortByIoId(int ioId)
         {
             var plugs = await _context.PlugItems.Where(x => x.IOId == ioId).ToListAsync();

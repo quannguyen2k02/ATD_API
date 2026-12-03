@@ -19,6 +19,14 @@ namespace Infrastructure.Services.IO
             _iORepository = iORepository;
         }
 
+        public async Task<List<PlugItemDTO>> GetPlugItemsByIOId(int ioId)
+        {
+            var io = await _iORepository.GetByIDAsync(ioId);
+            if (io == null) throw new NotFoundException($"IO Id: {ioId} was not found.");
+            var items = await _ioPlugRepository.GetPlugItemsByIOId(ioId);
+            return _mapper.Map<List<PlugItemDTO>>(items);
+        }
+
         public async Task<List<PlugItemDTO>> UpdatePort(PortRequest portRequest)
         {
             var io = await _iORepository.GetByIDAsync(portRequest.IOId);
