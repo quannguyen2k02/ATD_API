@@ -200,6 +200,23 @@ namespace ATD_API.Controllers.IO
                 return StatusCode(StatusCodes.Status500InternalServerError, new { Message = "Internal server error" });
             }
         }
+        [HttpGet("Get-PlugItems")]
+        public async Task<IActionResult> GetPlugItemsByIOId([FromQuery] int ioId)
+        {
+            try
+            {
+                var result = await _ioPlugService.GetPlugItemsByIOId(ioId);
+                return Ok(result);
+            }
+            catch (NotFoundException ex)
+            {
+                return NotFound(new { ex.Message });
+            }
+            catch (Exception)
+            {
+                return StatusCode(StatusCodes.Status500InternalServerError, new { Message = "Internal server error" });
+            }
+        }
         [HttpPut("Update-Port")]
         public async Task<IActionResult> UpdatePort(PortRequest request)
         {
