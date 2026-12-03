@@ -57,7 +57,7 @@ namespace Infrastructure.ExternalServices.Mapper
         {
             dynamic result = new ExpandoObject();
             result.Id = offsets.Id;
-            result.IOId = offsets.IOModelId;
+            result.IOModelId = offsets.IOModelId;
             result.CreateDate = offsets.CreateDate;
             foreach(var offset in offsets.Offsets)
             {
@@ -71,7 +71,7 @@ namespace Infrastructure.ExternalServices.Mapper
         {
             dynamic result = new ExpandoObject();
             result.Id = configs.Id;
-            result.IOId = configs.IOModelId;
+            result.IOModelId = configs.IOModelId;
             result.CreateDate = configs.CreateDate;
             foreach (var item in configs.IOConfigs)
             {
